@@ -1,4 +1,4 @@
-# Project 2 — Scalable Backend API Engine
+# Project  — Scalable Backend API Engine
 
 **Tech stack:** Python · FastAPI · PostgreSQL · Docker · GitHub Actions · Kubernetes · React (demo UI)
 
