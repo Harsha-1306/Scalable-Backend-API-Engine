@@ -1,0 +1,29 @@
+# Render Blueprint — one-click deploy.
+# Connect this repo on Render → New Blueprint → it provisions both services.
+services:
+  - type: web
+    name: api-engine-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: api-engine-db
+          property: connectionString
+
+databases:
+  - name: api-engine-db
+    plan: free
+    databaseName: api_engine
+    user: api
